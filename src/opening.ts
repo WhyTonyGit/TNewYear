@@ -120,6 +120,7 @@ export function opening(
     ).join('')
   const flakes = '<div class="snowfall" aria-hidden="true">' + snow() + '</div>'
   const night = new Image()
+  night.fetchPriority = 'high'
   night.src = plates.night
   const front = new Image()
   front.src = plates.front
@@ -156,18 +157,23 @@ export function opening(
     const canvas = root.querySelector('canvas')!
     canvas.width = 1536
     canvas.height = 1024
-    night.decode().then(() => {
-      if (canvas.isConnected)
-        paintPlaza(
-          canvas.getContext('2d')!,
-          night,
-          'night',
-          s.done,
-          specialEnding(s),
-          false,
-          a.pattern,
-        )
-    })
+    night
+      .decode()
+      .then(() => {
+        if (canvas.isConnected)
+          paintPlaza(
+            canvas.getContext('2d')!,
+            night,
+            'night',
+            s.done,
+            specialEnding(s),
+            false,
+            a.pattern,
+          )
+      })
+      .catch(() => {
+        if (canvas.isConnected) canvas.hidden = true
+      })
     button('play').onclick = begin
     button('options').onclick = () => settings(sound, show, () => modal.close())
     if (a.met) {

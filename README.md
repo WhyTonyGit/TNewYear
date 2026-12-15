@@ -1,4 +1,4 @@
-[![Чудо под Новый год — открыть игру в браузере](docs/previews/chudo-pod-novyy-god-pixel.png)](https://whytonygit.github.io/TNewYear-play/)
+[![Чудо под Новый год — открыть игру в браузере](docs/previews/chudo-pod-novyy-god-pixel.webp)](https://whytonygit.github.io/TNewYear-play/)
 
 <p align="center">
   <strong><a href="https://whytonygit.github.io/TNewYear-play/">▶ Играть в браузере</a></strong> ·
@@ -67,15 +67,18 @@ npm run build
 npm start
 ```
 
-Открой [127.0.0.1:4173](http://127.0.0.1:4173/). После правок повтори `npm run build` и обнови страницу. Сервер раздаёт готовую сборку.
+Открой [127.0.0.1:4173](http://127.0.0.1:4173/). Сервер раздаёт веб-версию из `dist/site/`. При старте браузер загружает фоны меню и встречи с Лерой, а остальные локации подгружает при входе во двор. После правок повтори `npm run build` и обнови страницу.
 
 Для запуска без сервера открой `dist/index.html`. В этом файле есть всё для игры, включая графику и шрифты. В конце HTML указаны лицензии Phaser и шрифтов.
+
+Фоны для обеих версий хранятся в [art/](art/) в формате WebP без потерь. При замене фона сохрани исходное разрешение и используй `cwebp -lossless -q 100 -m 6 -exact -metadata icc input.png -o output.webp`. Сборка проверяет формат сжатия. Сувениры из игры по-прежнему скачиваются в PNG.
 
 ### Проверка
 
 ```sh
 npm test                 # Модульные тесты
 npm run smoke            # Основные действия в игре
+node tests/site.mjs      # Загрузка веб-версии и повторная попытка при сбое
 node tests/opening.mjs   # Меню, обучение и первый монтаж
 node tests/messages.mjs  # Личные сообщения и старые сохранения
 node tests/walk.mjs      # Маршрут вокруг офиса и все семь заказов
@@ -96,7 +99,7 @@ node tests/walk.mjs      # Маршрут вокруг офиса и все се
 
 ### Публикация на GitHub Pages
 
-Сайт обслуживает отдельный репозиторий [TNewYear-play](https://github.com/WhyTonyGit/TNewYear-play). Для обновления собери игру, проверь её и замени в корне ветки `main` файл `index.html` содержимым `dist/index.html`. После отправки коммита GitHub Pages обновит сайт.
+Сайт обслуживает отдельный репозиторий [TNewYear-play](https://github.com/WhyTonyGit/TNewYear-play). Для обновления собери игру, проверь её и скопируй **всё содержимое `dist/site/`** в корень ветки `main`, включая папку `art/`. Сохрани файл `.nojekyll`. После публикации проверить игру можно командой `node tests/site.mjs https://whytonygit.github.io/TNewYear-play/`.
 
 ---
 

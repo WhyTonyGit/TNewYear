@@ -17,7 +17,7 @@ try {
       globalName: 'views',
     })
   ).outputFiles[0].text
-  await page.goto(pathToFileURL(resolve('art/night.png')).href)
+  await page.goto(pathToFileURL(resolve('art/night.webp')).href)
   await page.addScriptTag({ content: js })
   const layers = await page.evaluate(() => {
     const img = document.images[0]

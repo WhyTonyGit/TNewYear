@@ -129,10 +129,21 @@ class Yard extends Phaser.Scene {
     Math.random() * 2 + 1,
   ])
   preload() {
+    this.load.on('progress', (value: number) => {
+      el('#load').textContent =
+        'Засыпаем двор снегом… ' + Math.round(100 * value) + '%'
+    })
     for (const v of [...Object.keys(titles), 'day', 'night', 'sky'])
       this.load.image(v, PLATES[v])
   }
   create() {
+    if (this.load.totalFailed) {
+      this.scene.pause()
+      el('#load').innerHTML =
+        '<div>Не удалось загрузить двор.<button class="primary">Попробовать снова</button></div>'
+      el('#load button').onclick = () => location.reload()
+      return
+    }
     for (const d of ['side', 'back', 'face'])
       for (let i = -1; i < 8; i++) this.textures.addCanvas(d + i, frame(d, i))
     this.since = Date.now() - campaign.elapsed
@@ -1115,6 +1126,7 @@ class Yard extends Phaser.Scene {
     })
   }
   update(time: number, ms: number) {
+    if (!this.world) return
     const dt = Math.min(ms, 40) / 1000
     let dx = 0,
       dy = 0
@@ -1287,6 +1299,7 @@ opening(
         height: window.innerHeight,
       },
       scene: Yard,
+      loader: { imageLoadType: 'HTMLImageElement' },
       audio: { noAudio: true },
       banner: false,
     }),

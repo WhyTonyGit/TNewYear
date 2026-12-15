@@ -12,7 +12,7 @@ try {
     write: false,
     globalName: 'cards',
   })
-  await page.goto(pathToFileURL(resolve('art/night.png')).href)
+  await page.goto(pathToFileURL(resolve('art/night.webp')).href)
   await page.addScriptTag({ content: outputFiles[0].text })
   const checks = await page.evaluate(() => {
     const plate = document.images[0]

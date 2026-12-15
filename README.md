@@ -1,4 +1,4 @@
-[![Чудо под Новый год — открыть игру в браузере](docs/story/preview/play.jpg)](https://whytonygit.github.io/TNewYear-play/)
+[![Чудо под Новый год — открыть игру в браузере](docs/previews/chudo-pod-novyy-god-pixel.png)](https://whytonygit.github.io/TNewYear-play/)
 
 <p align="center">
   <strong><a href="https://whytonygit.github.io/TNewYear-play/">▶ Играть в браузере</a></strong> ·

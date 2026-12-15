@@ -1,0 +1,23 @@
+{
+  "name": "tnewyear",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "start": "node serve.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0",
+    "@fontsource/press-start-2p": "5",
+    "@fontsource-variable/golos-text": "5"
+  },
+  "devDependencies": {
+    "esbuild": "0.25",
+    "typescript": "5.9",
+    "tsx": "4",
+    "playwright": "1.56.1"
+  }
+}
